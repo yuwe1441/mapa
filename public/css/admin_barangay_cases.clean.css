@@ -1,0 +1,161 @@
+/* Barangay Cases Specific Styles */
+/* This file contains only styles specific to the barangay cases page */
+
+/* Adjust sidebar width for this specific page */
+:root {
+    --sidebar-width: 300px;
+    --sidebar-collapsed-width: 120px;
+}
+
+/* Main content specific adjustments */
+.main-content {
+    padding: 20px;
+    min-height: calc(100vh - var(--header-height));
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* Content Container */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page title specific styles */
+.page-title h2 {
+    margin: 0 0 1.5rem 0;
+    color: var(--primary-admin);
+    font-size: 1.5rem;
+}
+
+/* Search and filter container */
+.search-filter-container {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 20px 0;
+    width: 100%;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+/* Table responsive styles */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Table styles */
+#barangay-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+#barangay-table th,
+#barangay-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+#barangay-table th {
+    background-color: var(--primary-admin);
+    color: white;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+#barangay-table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Cases table container */
+.cases-table-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+/* Button styles */
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-admin);
+    color: white;
+    border-color: var(--primary-admin);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-admin);
+    border-color: var(--secondary-admin);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-inactive {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .main-content {
+        padding: 15px;
+    }
+    
+    .search-filter-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 10px;
+    }
+    
+    .page-title h2 {
+        font-size: 1.25rem;
+    }
+    
+    #barangay-table th,
+    #barangay-table td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}

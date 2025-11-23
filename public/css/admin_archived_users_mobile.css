@@ -1,0 +1,23 @@
+@media (max-width: 768px) {
+    /* Ensure page title is visible on mobile */
+    .page-title-mobile { display: block !important; margin: 80px 0 12px; font-size: 1.25rem; }
+    .dashboard-title { display: none !important; }
+    /* Add extra top padding to avoid overlap with fixed header */
+    .container { padding-top: 8px; }
+
+    .users-table th.desktop-only,
+    .users-table td.desktop-only {
+        display: none !important;
+    }
+    .users-table td.user-cell-clickable {
+        cursor: pointer;
+        background: #f7f7fa;
+        border-radius: 6px;
+        transition: background 0.2s;
+        border: 2px solid #eee;
+    }
+    .users-table td.user-cell-clickable:active,
+    .users-table td.user-cell-clickable:hover {
+        background: #ede7f6;
+    }
+}

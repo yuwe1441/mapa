@@ -1,0 +1,341 @@
+/* Base styles and layout (body/sidebar/header) are handled globally in main.css */
+
+/* Ensure consistent font family throughout the form - matching main layout */
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Main content area */
+.main-content {
+    position: relative;
+    margin: var(--header-height) 0 0 var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: calc(100vh - var(--header-height));
+    padding: 20px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background: var(--dashboard-bg);
+    z-index: 1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 40px;
+    width: calc(100% - 40px);
+}
+
+/* Container for the form */
+.container {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Ensure consistent header styling */
+.top-header {
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Page title styling */
+.dashboard-title {
+    color: var(--primary-admin);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin: 1.5rem 0;
+    font-size: 1.5rem;
+}
+
+/* Form container - consolidated styling */
+.form-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    margin: 0.5rem auto 0 auto;
+    width: 100%;
+    max-width: 1400px;
+    min-height: calc(100vh - 160px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for better UX */
+.form-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.form-card::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.form-card::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.form-card::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Add some spacing between form sections */
+.section-title {
+    margin: 15px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 1.1rem;
+}
+
+/* Make sure form controls don't overflow */
+.form-control {
+    max-width: 100%;
+}
+
+/* Add some padding to the bottom of the form */
+#new-case-form {
+    padding-bottom: 40px;
+}
+
+/* Sidebar/menu visuals are global */
+
+/* Main content layout handled globally */
+
+/* Header/user menu handled globally */
+
+/* Remove duplicate container rule - styling is now handled above */
+
+/* Form Styles */
+.form-content {
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-card h3 {
+    color: var(--primary-admin);
+    margin: 0 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-group {
+    margin-bottom: 12px;
+    padding: 0 8px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-col {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    height: 36px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+select.form-control,
+textarea.form-control {
+    height: auto;
+    min-height: 36px;
+}
+
+.form-control:focus {
+    border-color: var(--primary-admin);
+    box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.1);
+    outline: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn-primary {
+    background-color: var(--primary-admin);
+    color: white;
+    border: 2px solid var(--primary-admin);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(106, 27, 154, 0.25);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--primary-admin);
+    border: 2px solid var(--primary-admin);
+    margin-right: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #f8f1ff;
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 20px 0 10px 0;
+    padding: 15px 10px 5px 10px;
+    border-top: 1px solid #eee;
+}
+
+.section-divider {
+    margin: 15px 0;
+    border: 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    color: var(--primary-admin);
+    margin: 20px 0 12px 0;
+    padding-left: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.required-field {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-left: 2px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Responsive styles */
+@media (max-width: 1600px) {
+    .container {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 1rem 1.25rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        margin-top: 20px; /* Reduce top margin for tablets */
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .form-card {
+        padding: 0;
+        border-radius: 0;
+        min-height: auto;
+        box-shadow: none;
+        background: transparent;
+        margin: 0; /* Remove top margin on tablets */
+    }
+
+    .form-row {
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .form-col {
+        width: 100%;
+        padding: 0;
+        margin-bottom: 15px;
+    }
+
+    /* Adjust for mobile menu */
+    .sidebar.show + .main-content {
+        transform: translateX(var(--sidebar-width));
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-top: 10px; /* Minimal top margin for mobile */
+        padding: 15px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+        margin: 0; /* No top margin on mobile */
+    }
+}
