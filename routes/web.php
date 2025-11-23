@@ -15,13 +15,11 @@ use App\Http\Controllers\ReferralController;
 // Debug routes - TODO: Remove in production
 require __DIR__.'/debug.php';
 
-Route::domain(env('APP_ROOT_DOMAIN', '127.0.0.1.nip.io'))->group(function () {
-        // Client-side Routes
-        Route::get('/', function () {
-            return view('clientSide.home');
-        })->name('home');
-    });
-Route::domain('admin.' . env('APP_ROOT_DOMAIN', '127.0.0.1.nip.io'))->group(function () {
+// Client-side Routes - Public Home Page
+Route::get('/', function () {
+    return view('clientSide.home');
+})->name('home');
+Route::prefix('admin')->group(function () {
 
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::get('/', function () { 
@@ -215,4 +213,4 @@ Route::middleware(['auth'])->group(function () {
 
 // Logout route is already defined above
 
-});
+}); // End of admin prefix group

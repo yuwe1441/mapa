@@ -4,53 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Website')</title>
-    @php $hasManifest = file_exists(public_path('build/manifest.json')); @endphp
-    @if($hasManifest)
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        <script defer src="{{ asset('js/app.js') }}"></script>
-    @endif
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <!-- Leaflet Map CSS & JS - Inline to avoid CDN issues -->
-    <style>
-      .leaflet-container{position:relative;overflow:hidden;background:#fff}.leaflet-pane{position:absolute;left:0;top:0;z-index:400}.leaflet-pane canvas{z-index:1}.leaflet-tile-pane{z-index:2}.leaflet-overlay-pane{z-index:4}.leaflet-shadow-pane{z-index:5}.leaflet-marker-pane{z-index:6}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:1}.leaflet-map-pane svg{z-index:2}.leaflet-vml-overlay{z-index:1}.leaflet-layer{position:absolute;left:0;top:0}.leaflet-marker{margin-left:-12px;margin-top:-41px}.leaflet-marker-shadow{margin-left:-12px;margin-top:-41px}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container a.leaflet-active{outline:orange solid 2px}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(56,255,0,.1);cursor:zoom-in}.leaflet-container.leaflet-touch .leaflet-zoom-box{border:4px solid #38f}.leaflet-container.leaflet-fullscreen{z-index:9999}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a,.leaflet-bar a:hover{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a.leaflet-disabled{background-color:#f4f4f4;color:#bbb;cursor:default}.leaflet-bar a.leaflet-control-layers,.leaflet-bar a.leaflet-control-zoom-in,.leaflet-bar a.leaflet-control-zoom-out{font-weight:700;font-size:16px}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a.leaflet-control-layers{width:34px;height:34px;font-size:24px}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 19px;line-height:1.4}.leaflet-popup-close-button{position:absolute;top:2px;right:2px;padding:0;border:0;font-size:16px;line-height:1.4;padding:0 6px;cursor:pointer;background:0 0}.leaflet-popup-close-button:hover{background:#f4f4f4}.leaflet-popup-scrolled{overflow:auto;border-bottom:1px solid #ddd;border-top:1px solid #ddd}.leaflet-popup-content p{margin:13px 0}.leaflet-container a.leaflet-popup-close-button{color:#aaa}.leaflet-container a.leaflet-popup-close-button:hover{color:#999}.leaflet-popup-content-wrapper{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4);border-radius:12px}.leaflet-container.leaflet-oldie .leaflet-popup-content-wrapper{border:1px solid #999}.leaflet-container.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 -12px}.leaflet-popup-content-wrapper.leaflet-popup-single{margin-top:0}.leaflet-popup-tip{width:12px;height:12px;padding:0;margin:-6px auto 0;transform:rotate(45deg)}.leaflet-popup-tip-container{width:auto;padding:0}.leaflet-popup-bottom .leaflet-popup-tip-container{margin-top:-1px;margin-left:-12px;margin-right:-12px;border-bottom:1px solid #fff}.leaflet-popup-top .leaflet-popup-tip-container{margin-bottom:-1px;margin-left:-12px;margin-right:-12px;border-top:1px solid #fff}.leaflet-popup-bottom .leaflet-popup-tip{margin-top:-12px;margin-left:-6px;border-left:1px solid #fff;border-right:1px solid #fff;border-bottom:1px solid #999}.leaflet-popup-top .leaflet-popup-tip{margin-bottom:-12px;margin-left:-6px;border-left:1px solid #fff;border-right:1px solid #fff;border-top:1px solid #999}.leaflet-popup-left .leaflet-popup-tip{margin-right:-12px;margin-top:-6px;border-top:1px solid #fff;border-left:1px solid #999;border-bottom:1px solid #fff}.leaflet-popup-right .leaflet-popup-tip{margin-left:-12px;margin-top:-6px;border-top:1px solid #fff;border-right:1px solid #999;border-bottom:1px solid #fff}.leaflet-control{position:relative;z-index:800;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:10px}.leaflet-bottom{bottom:10px}.leaflet-left{left:10px}.leaflet-right{right:10px}.leaflet-bottom .leaflet-control,.leaflet-right .leaflet-control{margin-bottom:0;margin-right:0}.leaflet-left .leaflet-control{margin-left:0;margin-bottom:0}.leaflet-attribution-control{background:#fff;background:rgba(255,255,255,.8);margin:0;padding:0 5px;border-radius:5px}.leaflet-container a.leaflet-control-layers,.leaflet-container a.leaflet-control-zoom-in,.leaflet-container a.leaflet-control-zoom-out{background-color:#f8f8f8}.leaflet-control-attribution{float:right}.leaflet-right .leaflet-control-attribution{text-align:right}
-    </style>
-    <script>
-      // Simple Leaflet map fallback - create L object if not available
-      if (typeof window.L === 'undefined') {
-        window.L = {
-          map: function(el, opts) {
-            const container = typeof el === 'string' ? document.getElementById(el) : el;
-            const mapObj = document.createElement('div');
-            mapObj.style.width = '100%';
-            mapObj.style.height = '100%';
-            mapObj.style.background = '#ddd';
-            mapObj.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:16px;color:#999;">Map container ready. Loading map...</div>';
-            container.appendChild(mapObj);
-            
-            const m = {
-              _container: container,
-              _mapContainer: mapObj,
-              options: opts || {},
-              setView: function(latLng, zoom) { return this; },
-              addLayer: function(layer) { return this; },
-              removeLayer: function(layer) { return this; },
-              fitBounds: function(bounds, options) { return this; },
-              tileLayer: function(url, opts) { return L.tileLayer(url, opts); }
-            };
-            return m;
-          },
-          tileLayer: function(url, opts) { return { addTo: function() { return this; } }; },
-          marker: function(latLng, opts) { return { bindPopup: function() { return this; }, addTo: function() { return this; } }; },
-          circle: function(latLng, opts) { return { addTo: function() { return this; } }; },
-          divIcon: function(opts) { return opts; },
-          layerGroup: function() { return { addLayer: function() {}, removeLayer: function() {} }; },
-          latLngBounds: function(arr) { return { toBBoxString: function() {} }; }
-        };
-      }
-    </script>
 
 </head>
 <body class="font-sans bg-black text-white" id="root">
@@ -267,5 +223,6 @@
 
 <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+    @stack('scripts')
 </body>
 </html>

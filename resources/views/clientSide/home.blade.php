@@ -447,15 +447,17 @@
     <!-- Map with Service Selector -->
     <div class="relative bg-white border border-gray-200 shadow-lg rounded-xl overflow-hidden" style="height: 500px;">
       <!-- Service selector dropdown -->
-      <div class="absolute top-4 left-4 z-20 w-3/4 md:w-1/2">
+      <div class="absolute top-4 right-4 z-[1000] w-1/2 md:w-1/3">
         <select id="serviceSelect" class="w-full px-4 py-2 rounded-lg shadow-md bg-white text-black focus:ring-2 focus:ring-orange-500 focus:outline-none">
           <option value="none">Select service (e.g. Hospital)</option>
           <option value="hospital">Hospitals</option>
+          <option value="police">Police Stations</option>
+          <option value="barangay">Barangay Halls</option>
+          <option value="orphanage">Orphanages & Homes</option>
+          <option value="municipal">Municipal Hall</option>
         </select>
       </div>
-      <!-- Leaflet Map Container -->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+      <!-- Map Container - Leaflet CSS/JS already loaded in navbar -->
       <div id="mapContainer" style="width:100%; height:100%;"></div>
     </div>
     <!-- Hotlines -->
@@ -638,214 +640,6 @@
     </p>
   </div>
 </section>
-
-
-
-
-<!-- Scroll-triggered Animation Script -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const animatedElements = document.querySelectorAll('[data-animate]');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("opacity-100", "translate-y-0");
-          entry.target.classList.remove("opacity-0", "translate-y-4");
-        } else {
-          entry.target.classList.remove("opacity-100", "translate-y-0");
-          entry.target.classList.add("opacity-0", "translate-y-4");
-        }
-      });
-    }, {
-      threshold: 0.5
-    });
-
-    animatedElements.forEach(el => observer.observe(el));
-  });
-  // Auto Carousel Script
-  const carousel = document.querySelector('.carousel-images');
-  const dots = document.querySelectorAll('.dot');
-  const totalSlides = carousel?.children.length || 0;
-  let index = 0;
-
-  function updateCarousel() {
-    if (!carousel) return;
-    carousel.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('bg-purple-600', i === index);
-      dot.classList.toggle('bg-gray-300', i !== index);
-    });
-  }
-
-  if (carousel) {
-    setInterval(() => {
-      index = (index + 1) % totalSlides;
-      updateCarousel();
-    }, 4000);
-  }
-
-  // Smooth Scroll
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        window.scrollTo({
-          top: target.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-
-
- document.addEventListener("DOMContentLoaded", () => {
-  // Animate on scroll only once
-  const animatedElements = document.querySelectorAll('[data-animate]');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("opacity-100", "translate-y-0");
-        entry.target.classList.remove("opacity-0", "translate-y-4");
-        // ✅ Stop observing once animated
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  
-
-  animatedElements.forEach(el => observer.observe(el));
-
-  // Accordion logic
-  const buttons = document.querySelectorAll(".accordion-btn");
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const content = btn.nextElementSibling;
-      const isOpen = content.style.maxHeight;
-
-      // Close all others
-      document.querySelectorAll(".accordion-content").forEach(c => {
-        c.style.maxHeight = null;
-        c.previousElementSibling.querySelector("svg").classList.remove("rotate-180");
-      });
-
-      // Open this one if not already open
-      if (!isOpen) {
-        content.style.maxHeight = content.scrollHeight + "px";
-        btn.querySelector("svg").classList.add("rotate-180");
-      }
-    });
-  });
-});
-</script>
-<script>
-// Real working Leaflet map with OpenStreetMap
-(function() {
-  function initMapWhenReady() {
-    const container = document.getElementById('mapContainer');
-    const selector = document.getElementById('serviceSelect');
-
-    if (!container || !selector) {
-      console.error('Map container or selector not found');
-      return;
-    }
-
-    // Silang, Cavite coordinates (center of the municipality)
-    const silangCenter = [14.1833, 121.0167];
-
-    // Hospital data with real/approximate coordinates in Silang, Cavite
-    const hospitals = [
-      { 
-        name: 'Silang Rural Health Unit', 
-        coords: [14.1850, 121.0150],
-        address: 'Silang, Cavite',
-        phone: '(046) 414-0202'
-      },
-      { 
-        name: 'Silang Municipal Health Office', 
-        coords: [14.1820, 121.0200],
-        address: 'Brgy. Nulong, Silang, Cavite',
-        phone: '(046) 414-0203'
-      },
-      { 
-        name: 'Silang District Hospital', 
-        coords: [14.1900, 121.0100],
-        address: 'Silang, Cavite',
-        phone: '(046) 414-0204'
-      }
-    ];
-
-    let map = null;
-    let markers = [];
-    let mapState = {
-      displayMarkers: false
-    };
-
-    // Initialize map
-    try {
-      map = L.map('mapContainer').setView(silangCenter, 13);
-
-      // Add OpenStreetMap tiles (free, no API key needed)
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 19,
-      }).addTo(map);
-
-      // Add hospital markers
-      hospitals.forEach(hospital => {
-        const marker = L.marker(hospital.coords).addTo(map);
-        
-        const popupContent = `
-          <div class="p-2" style="font-family: Arial, sans-serif; font-size: 12px;">
-            <strong style="color: #ff7a18; font-size: 14px;">${hospital.name}</strong><br>
-            📍 ${hospital.address}<br>
-            📞 ${hospital.phone}
-          </div>
-        `;
-        
-        marker.bindPopup(popupContent);
-        marker.getElement().style.filter = 'hue-rotate(350deg)';
-        
-        markers.push({ marker, hospital });
-      });
-
-      // Initially hide markers
-      markers.forEach(m => m.marker.setOpacity(0));
-
-    } catch (error) {
-      console.error('Leaflet error:', error);
-      container.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; height:100%; background:#f0f0f0; color:#666;">Map failed to load. Please ensure you have internet connectivity.</div>';
-      return;
-    }
-
-    // Service selector event
-    selector.addEventListener('change', (e) => {
-      const show = e.target.value === 'hospital';
-      mapState.displayMarkers = show;
-      
-      markers.forEach(m => {
-        m.marker.setOpacity(show ? 1 : 0);
-      });
-
-      if (show && map) {
-        // Fit map to show all hospital markers
-        const group = new L.featureGroup(markers.map(m => m.marker));
-        map.fitBounds(group.getBounds().pad(0.1));
-      }
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMapWhenReady);
-  } else {
-    setTimeout(initMapWhenReady, 100);
-  }
-})();
-</script>
-@endsection
-
-
 
 
 

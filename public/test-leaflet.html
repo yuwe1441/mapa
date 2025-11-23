@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaflet Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        console.log("Leaflet version:", L.version);
+        console.log("L object:", L);
+        
+        var map = L.map('map').setView([14.1833, 121.0167], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19,
+        }).addTo(map);
+        
+        L.marker([14.1850, 121.0150]).addTo(map).bindPopup('Hospital 1');
+        L.marker([14.1820, 121.0200]).addTo(map).bindPopup('Hospital 2');
+        L.marker([14.1900, 121.0100]).addTo(map).bindPopup('Hospital 3');
+        
+        console.log("Map initialized successfully!");
+    </script>
+</body>
+</html>

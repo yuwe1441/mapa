@@ -190,17 +190,9 @@ class LoginController extends Controller
             return $response;
         }
 
-        // Redirect based on user role
-        $redirectRoute = 'admin.dashboard'; // Default to admin dashboard
-        
-        // Check if user is a desk officer
-        if ($user->position === 'Desk Officer') {
-            $redirectRoute = 'admin-barangay-cases'; // Redirect desk officers to cases page
-        }
-
         return $request->wantsJson()
                     ? new JsonResponse([], 204)
-                    : redirect()->intended(route($redirectRoute));
+                    : redirect()->intended(route('admin-dashboard'));
     }
 
     /**
@@ -296,15 +288,15 @@ class LoginController extends Controller
      * The user has been authenticated.
      */
     protected function authenticated(Request $request, $user)
-{
-    if (strtolower($user->position) === 'administrator') {
-        return redirect()->route('admin-dashboard'); // ✅ this exists
-    } elseif (strtolower($user->position) === 'desk officer') {
-        return redirect()->route('desk-officer.dashboard'); // ✅ this exists
-    }
+    {
+        if (strtolower($user->position) === 'administrator') {
+            return redirect()->route('admin-dashboard');
+        } elseif (strtolower($user->position) === 'desk officer') {
+            return redirect()->route('desk-officer.dashboard');
+        }
 
-    return redirect()->intended('/');
-}
+        return redirect()->intended('/');
+    }
 
 
     /**
