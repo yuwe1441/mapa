@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Website')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Use static CSS only (skip minified JS to avoid conflicts) -->
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+    <!-- Leaflet Map CSS (load early for styling) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <!-- Leaflet Map JS (load early, synchronously, before other scripts) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body class="font-sans bg-black text-white" id="root">
 <header id="navbar" class="fixed top-0 left-0 w-full z-50 bg-transparent text-white transition-colors duration-300 ease-in-out">
@@ -221,8 +225,5 @@
   });
 </script>
 
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    @stack('scripts')
 </body>
 </html>
